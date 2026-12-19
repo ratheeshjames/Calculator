@@ -90,6 +90,8 @@ data class AppAuxiliaryState(
     val mediaFallbackNotice: String? = null,
     val backupUnlockGestureEnabled: Boolean = true,
     val gestureState: PlayerGestureState = PlayerGestureState(),
+    val isHydrated: Boolean = false,
+    val showOnboarding: Boolean = false,
 )
 
 /**
@@ -158,9 +160,15 @@ class AppViewModel(
                         isBlockThirdPartyCookies = encrypted.browserPrefs.blockThirdPartyCookies,
                         redirectsBlockedCount = encrypted.redirectsBlockedCount,
                     ),
+                    isHydrated = true,
+                    showOnboarding = !encrypted.security.isPasscodeConfigured,
                 )
             }
         }
+    }
+
+    fun completeOnboarding() {
+        _auxState.update { it.copy(showOnboarding = false) }
     }
 
     fun getCombinedActiveRules(): List<AdBlockRule> =

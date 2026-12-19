@@ -33,4 +33,24 @@ class ExampleRobolectricTest {
         assertNotNull(activity)
         controller.pause().stop().destroy()
     }
+
+    @Test
+    fun `fresh install enables onboarding and saving pin clears it after completion`() {
+        val app = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val vm = com.slatecalc.app.ui.viewmodel.AppViewModel(app)
+        val deadline = System.currentTimeMillis() + 3000L
+        while (!vm.auxState.value.isHydrated && System.currentTimeMillis() < deadline) {
+            ShadowLooper.shadowMainLooper().idle()
+            Thread.sleep(20L)
+        }
+        assertTrue("Expected ViewModel to hydrate", vm.auxState.value.isHydrated)
+        assertTrue("Expected fresh install to show onboarding", vm.auxState.value.showOnboarding)
+
+        vm.savePins("1234", null)
+        assertTrue("Expected PIN configured", vm.appState.value.security.isPasscodeConfigured)
+        assertTrue("Expected onboarding ready step to stay visible until dismissed", vm.auxState.value.showOnboarding)
+
+        vm.completeOnboarding()
+        assertEquals(false, vm.auxState.value.showOnboarding)
+    }
 }

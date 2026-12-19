@@ -536,7 +536,9 @@ fun AppShell(
                                         onClearClick = onCalcClearClick,
                                         onClearLongPress = {
                                             onCalcClearLongPress()
-                                            if (localBackupGestureEnabled) {
+                                            if (!state.securityConfig.isPasscodeConfigured) {
+                                                showPinSetupDialog = true
+                                            } else if (localBackupGestureEnabled) {
                                                 showBackupPinOverlay = true
                                             }
                                         },
@@ -552,7 +554,9 @@ fun AppShell(
                                         },
                                         onFiveTapResult = {
                                             onCalcFiveTapResult()
-                                            if (localBackupGestureEnabled) {
+                                            if (!state.securityConfig.isPasscodeConfigured) {
+                                                showPinSetupDialog = true
+                                            } else if (localBackupGestureEnabled) {
                                                 showBackupPinOverlay = true
                                             }
                                         },

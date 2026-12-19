@@ -26,7 +26,11 @@ import com.slatecalc.app.data.player.MediaPlayerCallbacks
 import com.slatecalc.app.data.sensors.PanicSensorBridge
 import com.slatecalc.app.domain.model.AppMode
 import com.slatecalc.app.domain.model.SecurityLockReason
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import com.slatecalc.app.ui.motion.AppSwitcherPrivacyOverlay
+import com.slatecalc.app.ui.screens.OnboardingScreen
 import com.slatecalc.app.ui.shell.AppShell
 import com.slatecalc.app.ui.shell.AppShellState
 import com.slatecalc.app.ui.theme.SlateTheme
@@ -43,9 +47,10 @@ class MainActivity : ComponentActivity() {
     private var isAppObscured by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        splashScreen.setKeepOnScreenCondition { !viewModel.auxState.value.isHydrated }
 
         webEngineAdapter = WebEngineAdapter(
             context = this,
@@ -367,6 +372,17 @@ private fun SlateAppRoot(
             )
         },
     )
+
+        AnimatedVisibility(
+            visible = auxState.isHydrated && auxState.showOnboarding,
+            enter = fadeIn(),
+            exit = fadeOut(),
+        ) {
+            OnboardingScreen(
+                onSavePins = viewModel::savePins,
+                onFinish = viewModel::completeOnboarding,
+            )
+        }
 
         AppSwitcherPrivacyOverlay(
             visible = isAppObscured &&
