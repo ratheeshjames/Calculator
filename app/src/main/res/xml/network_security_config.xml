@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Global Network Security Policy:
+    Cleartext (plain HTTP) traffic is disabled globally by default to enforce transport security.
+    When the user explicitly disables the in-app HTTPS-upgrade preference (BrowserPreferences.forceHttps = false),
+    WebView navigation handles fallback behavior via WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+    or explicit user-confirmed URL routing without weakening platform-wide cleartext guarantees for
+    other app components and telemetry-free network calls.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

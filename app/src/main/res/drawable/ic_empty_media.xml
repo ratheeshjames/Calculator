@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Soft ambient circle backdrop -->
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="@color/illustration_accent_soft"
+        android:pathData="M48,14 A34,34 0 1 1 47.99,14 Z" />
+
+    <!-- Tilted translucent prism backing -->
+    <group
+        android:pivotX="48"
+        android:pivotY="48"
+        android:rotation="-9">
+        <path
+            android:fillAlpha="0.34"
+            android:fillColor="@color/illustration_primary"
+            android:pathData="M28,28 H68 A10,10 0 0 1 78,38 V58 A10,10 0 0 1 68,68 H28 A10,10 0 0 1 18,58 V38 A10,10 0 0 1 28,28 Z" />
+    </group>
+
+    <!-- Front frosted media frame -->
+    <path
+        android:fillAlpha="0.92"
+        android:fillColor="@color/illustration_surface"
+        android:pathData="M28,28 H68 A12,12 0 0 1 80,40 V56 A12,12 0 0 1 68,68 H28 A12,12 0 0 1 16,56 V40 A12,12 0 0 1 28,28 Z"
+        android:strokeWidth="1.9"
+        android:strokeAlpha="0.7"
+        android:strokeColor="@color/illustration_primary" />
+
+    <!-- Rounded play prism -->
+    <path
+        android:fillAlpha="0.88"
+        android:fillColor="@color/illustration_accent"
+        android:pathData="M42,39.5 C42,37.8 43.9,36.7 45.4,37.6 L59.4,46.1 C60.8,47 60.8,49 59.4,49.9 L45.4,58.4 C43.9,59.3 42,58.2 42,56.5 Z" />
+
+    <!-- Subtle timeline pill bars -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="@color/illustration_secondary"
+        android:pathData="M26,75 H70 A2,2 0 0 1 70,79 H26 A2,2 0 0 1 26,75 Z" />
+    <path
+        android:fillAlpha="0.72"
+        android:fillColor="@color/illustration_primary"
+        android:pathData="M26,75 H44 A2,2 0 0 1 44,79 H26 A2,2 0 0 1 26,75 Z" />
+</vector>

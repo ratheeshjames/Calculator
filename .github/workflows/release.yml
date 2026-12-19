@@ -1,0 +1,211 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag override (optional, defaults to current tag or v<versionName>)'
+        required: false
+        type: string
+      prerelease_override:
+        description: 'Prerelease flag override'
+        required: false
+        type: choice
+        default: 'auto'
+        options:
+          - auto
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build, Sign & Publish Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK (API 37.0)
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-37.0 build-tools;37.0.0'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Resolve release tag and prerelease flag
+        env:
+          INPUT_TAG_NAME: ${{ inputs.tag_name }}
+          INPUT_PRERELEASE_OVERRIDE: ${{ inputs.prerelease_override }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TAG_NAME}" ]; then
+            TAG_NAME="${INPUT_TAG_NAME}"
+          elif [ "${REF_TYPE}" = "tag" ] && [ -n "${REF_NAME}" ]; then
+            TAG_NAME="${REF_NAME}"
+          else
+            APP_VERSION="$(grep -E 'versionName\s*=' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')"
+            TAG_NAME="v${APP_VERSION}"
+          fi
+
+          if [ "${INPUT_PRERELEASE_OVERRIDE}" = "true" ]; then
+            PRERELEASE="true"
+          elif [ "${INPUT_PRERELEASE_OVERRIDE}" = "false" ]; then
+            PRERELEASE="false"
+          else
+            case "${TAG_NAME}" in
+              *-alpha*|*-beta*|*-rc*)
+                PRERELEASE="true"
+                ;;
+              *)
+                PRERELEASE="false"
+                ;;
+            esac
+          fi
+
+          echo "TAG_NAME=${TAG_NAME}" >> "$GITHUB_ENV"
+          echo "PRERELEASE=${PRERELEASE}" >> "$GITHUB_ENV"
+          echo "Resolved TAG_NAME=${TAG_NAME}, PRERELEASE=${PRERELEASE}"
+
+      - name: Prepare debug keystore
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -n "${DEBUG_KEYSTORE_BASE64}" ]; then
+            echo "Decoding repository debug keystore from secret."
+            echo "${DEBUG_KEYSTORE_BASE64}" | base64 --decode > debug.keystore
+          else
+            echo "DEBUG_KEYSTORE_BASE64 not configured; generating ephemeral PKCS12 debug keystore."
+            rm -f debug.keystore
+            keytool -genkeypair -noprompt \
+              -keystore debug.keystore \
+              -storetype PKCS12 \
+              -alias androiddebugkey \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass android \
+              -keypass android \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Prepare release signing keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          SECRET_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          SECRET_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_PATH="${RUNNER_TEMP}/slatecalc-release.jks"
+          rm -f "$KEYSTORE_PATH"
+
+          if [ -n "${RELEASE_KEYSTORE_BASE64}" ] && [ -n "${SECRET_STORE_PASSWORD}" ]; then
+            echo "Decoding persistent release keystore from repository secrets."
+            echo "${RELEASE_KEYSTORE_BASE64}" | base64 --decode > "$KEYSTORE_PATH"
+            KEY_ALIAS="${SECRET_KEY_ALIAS:-upload}"
+            STORE_PASSWORD="${SECRET_STORE_PASSWORD}"
+            KEY_PASSWORD="${SECRET_KEY_PASSWORD:-$SECRET_STORE_PASSWORD}"
+            USING_EPHEMERAL="false"
+          else
+            echo "::warning::Release signing secrets are absent. Generating an ephemeral PKCS12 keystore for this run. APKs signed by a new ephemeral key CANNOT upgrade-install over an existing installation signed with a different key — users must uninstall first, which erases encrypted local storage unless exported via an encrypted v2 JSON backup."
+            EPHEMERAL_PASS="$(openssl rand -hex 24)"
+            echo "::add-mask::${EPHEMERAL_PASS}"
+            STORE_PASSWORD="${EPHEMERAL_PASS}"
+            KEY_PASSWORD="${EPHEMERAL_PASS}"
+            KEY_ALIAS="upload"
+            USING_EPHEMERAL="true"
+            keytool -genkeypair -noprompt \
+              -keystore "$KEYSTORE_PATH" \
+              -storetype PKCS12 \
+              -alias "$KEY_ALIAS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "$STORE_PASSWORD" \
+              -keypass "$KEY_PASSWORD" \
+              -dname "CN=Slate Calculator,O=Slate,C=US"
+          fi
+
+          echo "KEYSTORE_PATH=${KEYSTORE_PATH}" >> "$GITHUB_ENV"
+          echo "STORE_PASSWORD=${STORE_PASSWORD}" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=${KEY_ALIAS}" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=${KEY_PASSWORD}" >> "$GITHUB_ENV"
+          echo "USING_EPHEMERAL_KEYSTORE=${USING_EPHEMERAL}" >> "$GITHUB_ENV"
+
+      - name: Run unit and acceptance tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Assemble signed release APK
+        run: ./gradlew :app:assembleRelease --stacktrace
+
+      - name: Generate SHA-256 checksums
+        run: |
+          set -euo pipefail
+          rm -rf release-artifacts
+          mkdir -p release-artifacts
+          cp app/build/outputs/apk/debug/*.apk release-artifacts/
+          cp app/build/outputs/apk/release/*.apk release-artifacts/
+          (cd release-artifacts && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Build release notes
+        run: |
+          set -euo pipefail
+          {
+            echo "## Slate ${TAG_NAME}"
+            echo ""
+            echo "Minimalist calculator utility (installed launcher label: **Calculator**) with discreet offline-decoy-gated browsing, multi-layer request/cosmetic filtering, and header-aware Media3 playback."
+            echo ""
+            echo "### Artifacts"
+            for apk in release-artifacts/*.apk; do
+              echo "- \`$(basename "$apk")\`"
+            done
+            echo "- \`SHA256SUMS.txt\` — SHA-256 integrity checksums"
+            echo ""
+            if [ "${USING_EPHEMERAL_KEYSTORE}" = "true" ]; then
+              echo "> **Signing Warning:** This release was signed with an **ephemeral keystore** because persistent signing secrets were not configured. It cannot upgrade-install over an installation signed with a different key. Export an encrypted v2 JSON backup before uninstalling any previous build."
+            else
+              echo "> Signed with the repository's persistent release keystore."
+            fi
+          } > release-notes.md
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v6
+        with:
+          name: slate-${{ env.TAG_NAME }}-artifacts
+          path: release-artifacts/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.TAG_NAME }}
+          name: Slate ${{ env.TAG_NAME }}
+          body_path: release-notes.md
+          prerelease: ${{ env.PRERELEASE == 'true' }}
+          files: release-artifacts/*
+
+      - name: Clean up temporary release keystore
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/slatecalc-release.jks"

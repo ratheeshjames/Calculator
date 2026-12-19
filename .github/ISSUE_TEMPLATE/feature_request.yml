@@ -1,0 +1,31 @@
+name: Feature Request
+description: Propose a focused enhancement to Slate.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Need
+      description: Describe the user problem this feature would solve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the minimal, calm, Material 3 approach you have in mind.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Alignment Checks
+      options:
+        - label: Compatible with offline-only PIN evaluation and no cloud sync
+          required: true
+        - label: Does not require DRM decryption or bypass
+          required: true
+        - label: Preserves the neutral Calculator decoy identity
+          required: true

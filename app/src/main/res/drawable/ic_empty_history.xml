@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Soft translucent backing circle -->
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="@color/illustration_primary_soft"
+        android:pathData="M48,14 A34,34 0 1 1 47.99,14 Z" />
+
+    <!-- Subtle horizontal tally bars beneath the clock arc -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="@color/illustration_secondary"
+        android:pathData="M24,66 H72 A2.5,2.5 0 0 1 72,71 H24 A2.5,2.5 0 0 1 24,66 Z" />
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="@color/illustration_secondary"
+        android:pathData="M32,75 H64 A2,2 0 0 1 64,79 H32 A2,2 0 0 1 32,75 Z" />
+
+    <!-- Clean frosted clock disc -->
+    <path
+        android:fillAlpha="0.92"
+        android:fillColor="@color/illustration_surface"
+        android:pathData="M48,20 A22,22 0 1 1 47.99,20 Z" />
+
+    <!-- Open geometric clock arc -->
+    <path
+        android:pathData="M29,34 A22,22 0 1 1 26,42"
+        android:strokeWidth="2.4"
+        android:strokeAlpha="0.78"
+        android:strokeColor="@color/illustration_primary"
+        android:strokeLineCap="round" />
+
+    <!-- Subtle arrow head on arc start -->
+    <path
+        android:pathData="M23,31 L29,34 L31.5,27.5"
+        android:strokeWidth="2.2"
+        android:strokeAlpha="0.78"
+        android:strokeColor="@color/illustration_primary"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Minimal clock hands -->
+    <path
+        android:pathData="M48,30 V42 L57,47"
+        android:strokeWidth="2.4"
+        android:strokeAlpha="0.85"
+        android:strokeColor="@color/illustration_accent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Center pin -->
+    <path
+        android:fillAlpha="0.9"
+        android:fillColor="@color/illustration_primary"
+        android:pathData="M48,39.5 A2.5,2.5 0 1 1 47.99,39.5 Z" />
+</vector>

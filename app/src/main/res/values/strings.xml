@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="calc_initial_display">0</string>
+    <string name="calc_display_description">Calculator display</string>
+    <string name="media_playback_channel_name">Media Playback</string>
+    <string name="media_playback_channel_description">Background audio and video playback controls</string>
+
+    <!-- Navigation & Bottom Bar -->
+    <string name="nav_browse">Browse</string>
+    <string name="nav_bookmarks">Bookmarks</string>
+    <string name="nav_shield">Shield</string>
+    <string name="nav_downloads">Downloads</string>
+
+    <!-- Omnibox SearchBar -->
+    <string name="search_placeholder">Search or enter address</string>
+    <string name="cd_open_drawer">Open navigation menu</string>
+    <string name="cd_close_search">Close search</string>
+    <string name="cd_clear_query">Clear search query</string>
+    <string name="cd_session_avatar">Session switcher</string>
+    <string name="cd_shield_badge">Blocked requests on current page</string>
+    <string name="cd_find_in_page">Find in page</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_find_in_page">Find in page</string>
+    <string name="search_suggestion_query">Search for %1$s</string>
+    <string name="search_empty_hint">Type a web address or search term</string>
+
+    <!-- Drawer: Browser Mode -->
+    <string name="drawer_workspace_primary">Workspace</string>
+    <string name="drawer_workspace_decoy">Guest session</string>
+    <string name="drawer_browser_home">Browser Home</string>
+    <string name="drawer_open_tabs">Open Tabs</string>
+    <string name="drawer_bookmarks">Bookmarks</string>
+    <string name="drawer_shield_filters">Shield &amp; Filters</string>
+    <string name="drawer_sandbox_downloads">Sandbox Downloads</string>
+    <string name="drawer_backup_restore">Backup &amp; Restore</string>
+    <string name="drawer_security_pin">Security &amp; PIN</string>
+    <string name="drawer_quick_lock">Quick Lock</string>
+
+    <!-- Drawer: Calculator Decoy Mode -->
+    <string name="drawer_calc_header">Calculator</string>
+    <string name="drawer_calc_standard">Standard Calculator</string>
+    <string name="drawer_calc_scientific">Scientific Mode</string>
+    <string name="drawer_calc_history">Calculation History</string>
+    <string name="drawer_calc_preferences">Display Preferences</string>
+
+    <!-- Squircle Speed Dial FAB -->
+    <string name="cd_speed_dial_fab">Quick actions</string>
+
+    <!-- Placeholder Screen Titles & Subtitles -->
+    <string name="title_browse">Browser Home</string>
+    <string name="subtitle_browse">Private browsing canvas ready for search or direct URL entry.</string>
+    <string name="title_tabs">Open Tabs</string>
+    <string name="subtitle_tabs">Isolated tab sessions appear here with instant switching.</string>
+    <string name="title_bookmarks">Bookmarks</string>
+    <string name="subtitle_bookmarks">Saved pages stay local to your active workspace.</string>
+    <string name="title_shield">Shield &amp; Filters</string>
+    <string name="subtitle_shield">Multi-layer request and cosmetic filtering status.</string>
+    <string name="title_downloads">Sandbox Downloads</string>
+    <string name="subtitle_downloads">Downloaded files are isolated inside private app storage.</string>
+    <string name="title_history">History</string>
+    <string name="subtitle_history">Calculation and workspace activity entries appear here.</string>
+    <string name="title_settings">Settings</string>
+    <string name="subtitle_settings">Security, passcode, display, and encrypted backup controls.</string>
+    <string name="title_player">Media Player</string>
+    <string name="subtitle_player">Edge-to-edge playback canvas</string>
+    <string name="action_exit_fullscreen">Exit Fullscreen</string>
+</resources>

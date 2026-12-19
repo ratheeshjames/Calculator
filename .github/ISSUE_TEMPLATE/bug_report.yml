@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a crash, visual regression, or unexpected behavior in Slate.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe what happened and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: List minimal steps to trigger the issue.
+      placeholder: |
+        1. Open Calculator
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Affected Area
+      options:
+        - Calculator Decoy
+        - PIN / Lock / Panic
+        - Browser / Tabs / Bookmarks
+        - Shield / Content Blocker
+        - Pro Media Player
+        - Downloads
+        - Backup & Restore (v2)
+        - Build / CI
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App Version & Android API
+      placeholder: "e.g., 1.1.0, Android 17 (API 37)"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Stack Trace
+      description: Remove any personal URLs, PINs, or tokens before pasting.
+      render: text

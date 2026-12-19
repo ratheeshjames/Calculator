@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Soft frosted circle backdrop -->
+    <path
+        android:fillAlpha="0.52"
+        android:fillColor="@color/illustration_primary_soft"
+        android:pathData="M48,14 A34,34 0 1 1 47.99,14 Z" />
+
+    <!-- Secondary subtle ring -->
+    <path
+        android:pathData="M48,20 A28,28 0 1 1 47.99,20 Z"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.3"
+        android:strokeColor="@color/illustration_primary" />
+
+    <!-- Translucent rear offset ribbon shadow -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="@color/illustration_accent"
+        android:pathData="M40,26 H62 A6,6 0 0 1 68,32 V72 A2.5,2.5 0 0 1 64.1,74.1 L51,65.2 L37.9,74.1 A2.5,2.5 0 0 1 34,72 V32 A6,6 0 0 1 40,26 Z" />
+
+    <!-- Minimal rounded ribbon bookmark silhouette -->
+    <path
+        android:fillAlpha="0.9"
+        android:fillColor="@color/illustration_surface"
+        android:pathData="M35,23 H57 A7,7 0 0 1 64,30 V69 A2.5,2.5 0 0 1 60.1,71.1 L46,61.5 L31.9,71.1 A2.5,2.5 0 0 1 28,69 V30 A7,7 0 0 1 35,23 Z"
+        android:strokeWidth="1.9"
+        android:strokeAlpha="0.72"
+        android:strokeColor="@color/illustration_primary" />
+
+    <!-- Delicate top pill accent -->
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="@color/illustration_primary"
+        android:pathData="M40,34 H52 A2,2 0 0 1 52,38 H40 A2,2 0 0 1 40,34 Z" />
+
+    <!-- Small subtle dot accent -->
+    <path
+        android:fillAlpha="0.7"
+        android:fillColor="@color/illustration_accent"
+        android:pathData="M46,44 A3,3 0 1 1 45.99,44 Z" />
+</vector>

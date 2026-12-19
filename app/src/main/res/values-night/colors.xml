@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neutral Slate / Indigo adaptive palette for minimalist vector illustrations (Dark) -->
+    <color name="illustration_primary">#FFB2C5FF</color>
+    <color name="illustration_primary_soft">#FF24418B</color>
+    <color name="illustration_secondary">#FFBEC6DC</color>
+    <color name="illustration_surface">#FF232730</color>
+    <color name="illustration_accent">#FF6AD8CC</color>
+    <color name="illustration_accent_soft">#FF00504A</color>
+    <color name="splash_background">#FF111318</color>
+    <color name="splash_icon_background">#FF26408B</color>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Soft ambient circle backdrop -->
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="@color/illustration_primary_soft"
+        android:pathData="M48,14 A34,34 0 1 1 47.99,14 Z" />
+
+    <!-- Soft rounded download tray backdrop -->
+    <path
+        android:fillAlpha="0.6"
+        android:fillColor="@color/illustration_accent_soft"
+        android:pathData="M24,52 H72 A8,8 0 0 1 80,60 V66 A10,10 0 0 1 70,76 H26 A10,10 0 0 1 16,66 V60 A8,8 0 0 1 24,52 Z" />
+
+    <!-- Crisp rounded tray front rim -->
+    <path
+        android:fillAlpha="0.94"
+        android:fillColor="@color/illustration_surface"
+        android:pathData="M22,56 H35 A4,4 0 0 1 39,59 C40.5,63.2 44,65 48,65 C52,65 55.5,63.2 57,59 A4,4 0 0 1 61,56 H74 A6,6 0 0 1 80,62 V66 A10,10 0 0 1 70,76 H26 A10,10 0 0 1 16,66 V62 A6,6 0 0 1 22,56 Z"
+        android:strokeWidth="1.9"
+        android:strokeAlpha="0.7"
+        android:strokeColor="@color/illustration_primary" />
+
+    <!-- Downward pill arrow -->
+    <path
+        android:pathData="M48,22 V50"
+        android:strokeWidth="3.2"
+        android:strokeAlpha="0.88"
+        android:strokeColor="@color/illustration_primary"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M36,40 L48,52 L60,40"
+        android:strokeWidth="3.2"
+        android:strokeAlpha="0.88"
+        android:strokeColor="@color/illustration_accent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
